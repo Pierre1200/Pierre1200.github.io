@@ -26,6 +26,7 @@ de build : un fichier HTML, une feuille de style, un PDF.
 index.html    le site (une seule page, navigation par ancres)
 style.css     la feuille de style
 assets/       le CV au format PDF, l'image d'aperçu
+assets/fonts  IBM Plex Sans (sous-ensemble latin, licence OFL)
 ```
 
 ## Développement local

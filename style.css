@@ -3,6 +3,19 @@
    Pas de framework, pas de dépendance, pas d'étape de build.
    ========================================================================== */
 
+/* --- Polices --------------------------------------------------------------
+   IBM Plex Sans, hébergée sur le site (licence OFL, assets/fonts/OFL.txt).
+   Sous-ensemble latin seulement. « swap » : le texte s'affiche tout de suite
+   dans la police système, puis passe à Plex une fois chargée. */
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 400; font-display: swap;
+             src: url("assets/fonts/IBMPlexSans-Regular-Latin1.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: italic; font-weight: 400; font-display: swap;
+             src: url("assets/fonts/IBMPlexSans-Italic-Latin1.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap;
+             src: url("assets/fonts/IBMPlexSans-SemiBold-Latin1.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 700; font-display: swap;
+             src: url("assets/fonts/IBMPlexSans-Bold-Latin1.woff2") format("woff2"); }
+
 /* --- Jetons de design ---------------------------------------------------- */
 :root {
   --bg:        #ffffff;
@@ -20,21 +33,23 @@
   --pad: clamp(1.15rem, 5vw, 2.5rem);
   --radius: 10px;
 
-  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
+  /* Ardoise bleutée, comme les menus de salle. Contrastes calculés : le plus
+     faible est --text-mute sur --surface, à 4,9:1. */
   :root {
-    --bg:        #14171b;
-    --bg-alt:    #191d22;
-    --surface:   #1d2126;
-    --text:      #e8eaed;
-    --text-soft: #b3b9c1;
-    --text-mute: #878e97;
-    --line:      #2b3138;
+    --bg:        #1a222b;
+    --bg-alt:    #1f2832;
+    --surface:   #24303b;
+    --text:      #eef1f4;
+    --text-soft: #bac3cd;
+    --text-mute: #939da9;
+    --line:      #354352;
     --accent:    #8fb4e0;
-    --accent-lo: #1f2833;
+    --accent-lo: #22303f;
     --warm:      #e0a06a;
   }
 }
@@ -71,7 +86,7 @@ code { font-family: var(--mono); font-size: .9em; background: var(--accent-lo);
 
 .skip {
   position: absolute; left: -9999px; top: 0;
-  background: var(--accent); color: #fff; padding: .7rem 1.1rem; z-index: 100;
+  background: var(--accent); color: var(--bg); padding: .7rem 1.1rem; z-index: 100;
 }
 .skip:focus { left: 0; }
 
@@ -113,12 +128,7 @@ section.alt { background: var(--bg-alt); }
 h2 {
   font-size: clamp(1.5rem, 3.4vw, 1.95rem);
   line-height: 1.22; letter-spacing: -.018em; font-weight: 700;
-  margin-bottom: 2.1rem; display: flex; align-items: baseline; gap: .85rem;
-}
-h2 .num {
-  font-family: var(--mono); font-size: .72rem; font-weight: 500;
-  color: var(--accent); letter-spacing: .1em;
-  border: 1px solid var(--line); border-radius: 5px; padding: .2rem .45rem;
+  margin-bottom: 2.1rem;
 }
 
 h3 { font-size: 1.08rem; line-height: 1.35; letter-spacing: -.005em; }
@@ -127,10 +137,11 @@ h3 { font-size: 1.08rem; line-height: 1.35; letter-spacing: -.005em; }
 .hero { padding-block: clamp(3.5rem, 11vw, 7rem); }
 
 .dispo {
-  display: inline-flex; align-items: center; gap: .55rem;
-  font-size: .82rem; font-weight: 600; color: var(--accent);
-  background: var(--accent-lo); border: 1px solid var(--line);
-  padding: .4rem .85rem; border-radius: 999px; margin-bottom: 1.6rem;
+  display: inline-flex; align-items: center; gap: .6rem;
+  font-size: .88rem; font-weight: 600; line-height: 1.35; color: var(--accent);
+  background: var(--accent-lo);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  padding: .45rem .95rem; border-radius: 1.2rem; margin-bottom: 1.8rem;
 }
 .dot {
   width: .5rem; height: .5rem; border-radius: 50%;
@@ -139,12 +150,28 @@ h3 { font-size: 1.08rem; line-height: 1.35; letter-spacing: -.005em; }
 }
 
 .hero h1 {
-  font-size: clamp(2.4rem, 8vw, 4rem);
-  line-height: 1.04; letter-spacing: -.035em; font-weight: 800;
+  font-size: clamp(2.6rem, 8.5vw, 4.6rem);
+  line-height: 1.02; letter-spacing: -.03em; font-weight: 700;
 }
 .hero .role {
-  font-size: clamp(1.05rem, 3vw, 1.32rem); font-weight: 600;
-  color: var(--accent); margin-top: .55rem; letter-spacing: -.01em;
+  font-size: clamp(1.1rem, 3vw, 1.4rem); font-weight: 600;
+  color: var(--accent); margin-top: .35rem; letter-spacing: -.005em;
+}
+
+/* Une seule apparition sur tout le site : les éléments du hero, l'un après
+   l'autre, au chargement. Rien pour qui a demandé moins d'animations, et rien
+   à l'impression : un export PDF lancé tout de suite sortirait le hero vide. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero .wrap > * { animation: hero-in .4s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero .wrap > :nth-child(2) { animation-delay: 50ms; }
+  .hero .wrap > :nth-child(3) { animation-delay: 100ms; }
+  .hero .wrap > :nth-child(4) { animation-delay: 150ms; }
+  .hero .wrap > :nth-child(5) { animation-delay: 200ms; }
+  .hero .wrap > :nth-child(6) { animation-delay: 250ms; }
+}
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
 }
 .hero .pitch {
   max-width: 46ch; margin-top: 1.5rem;
@@ -163,7 +190,7 @@ h3 { font-size: 1.08rem; line-height: 1.35; letter-spacing: -.005em; }
 }
 .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
 .btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-@media (prefers-color-scheme: dark) { .btn-primary { color: #14171b; } }
+@media (prefers-color-scheme: dark) { .btn-primary { color: var(--bg); } }
 .btn-primary:hover { opacity: .92; }
 
 /* --- Texte courant ------------------------------------------------------- */
@@ -175,8 +202,8 @@ h3 { font-size: 1.08rem; line-height: 1.35; letter-spacing: -.005em; }
 .tl { display: grid; gap: 2.1rem; max-width: 65ch; }
 .tl-item { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1.5rem; }
 .tl-date {
-  font-family: var(--mono); font-size: .8rem; color: var(--text-mute);
-  padding-top: .28rem; letter-spacing: .01em;
+  font-size: .86rem; font-weight: 600; color: var(--text-mute);
+  padding-top: .2rem; font-variant-numeric: tabular-nums;
 }
 .tl-org { color: var(--accent); font-size: .92rem; font-weight: 600; margin: .15rem 0 .6rem; }
 .tl-item p + p { margin-top: .7rem; }
@@ -196,8 +223,7 @@ h3 { font-size: 1.08rem; line-height: 1.35; letter-spacing: -.005em; }
   background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--radius); padding: 1.3rem 1.4rem;
 }
-.sk h3 { font-size: .78rem; text-transform: uppercase; letter-spacing: .11em;
-         color: var(--accent); margin-bottom: .9rem; }
+.sk h3 { font-size: .95rem; font-weight: 600; color: var(--accent); margin-bottom: .8rem; }
 
 .chips { display: flex; flex-wrap: wrap; gap: .42rem; }
 .chips li {
@@ -220,7 +246,7 @@ h3 { font-size: 1.08rem; line-height: 1.35; letter-spacing: -.005em; }
 }
 .p-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 .p-tag {
-  font-size: .72rem; font-weight: 600; letter-spacing: .045em; text-transform: uppercase;
+  font-size: .82rem; font-weight: 600;
   color: var(--warm); white-space: nowrap;
 }
 .p-sub { font-size: .89rem; color: var(--accent); font-weight: 600; margin: .3rem 0 .85rem; }
@@ -285,7 +311,7 @@ h3 { font-size: 1.08rem; line-height: 1.35; letter-spacing: -.005em; }
   border-bottom: 1px solid var(--line); padding-bottom: .9rem; flex-wrap: wrap;
 }
 .c-label {
-  font-size: .74rem; text-transform: uppercase; letter-spacing: .11em;
+  font-size: .9rem; font-weight: 600;
   color: var(--text-mute); min-width: 5.5rem;
 }
 .contacts a {
