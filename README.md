@@ -26,7 +26,6 @@ de build : un fichier HTML, une feuille de style, un PDF.
 index.html    le site (une seule page, navigation par ancres)
 style.css     la feuille de style
 assets/       le CV au format PDF, l'image d'aperçu
-assets/mavaya captures du projet Mavaya, prises sur données générées
 ```
 
 ## Développement local
