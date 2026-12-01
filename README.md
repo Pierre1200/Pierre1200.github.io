@@ -2,8 +2,8 @@
 
 Mon site portfolio personnel — <https://pierre1200.github.io>
 
-Développeur full stack & IA agentic, à Rodez. Recherche une alternance pour
-novembre 2026.
+Développeur full stack & IA agentic, à Rodez. Recherche une alternance de
+12 mois à partir du 29 mars 2027.
 
 ## Choix techniques
 
@@ -18,13 +18,15 @@ de build : un fichier HTML, une feuille de style, un PDF.
 - **Accessibilité** — lien d'évitement, styles de focus visibles, hiérarchie de
   titres continue, contrastes vérifiés, `prefers-reduced-motion` respecté
 - **Zéro JavaScript** hormis une ligne pour l'année du pied de page
+- **Détails repliables** en `<details>` natif, sans script
 
 ## Structure
 
 ```
 index.html    le site (une seule page, navigation par ancres)
 style.css     la feuille de style
-assets/       le CV au format PDF
+assets/       le CV au format PDF, l'image d'aperçu
+assets/mavaya captures du projet Mavaya, prises sur données générées
 ```
 
 ## Développement local

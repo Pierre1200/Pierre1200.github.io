@@ -10,7 +10,7 @@
   --surface:   #ffffff;
   --text:      #16191d;
   --text-soft: #4d545d;
-  --text-mute: #767d86;
+  --text-mute: #656c75;   /* 4,7:1 au pire, sur --accent-lo : seuil AA tenu */
   --line:      #e2e6ea;
   --accent:    #2f4a6d;
   --accent-lo: #eef2f7;
@@ -212,7 +212,7 @@ h3 { font-size: 1.08rem; line-height: 1.35; letter-spacing: -.005em; }
 .langues strong { color: var(--text); }
 
 /* --- Projets ------------------------------------------------------------- */
-.projets { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); }
+.projets { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr)); }
 .projet {
   background: var(--surface); border: 1px solid var(--line);
   border-radius: var(--radius); padding: 1.6rem 1.7rem;
@@ -227,9 +227,51 @@ h3 { font-size: 1.08rem; line-height: 1.35; letter-spacing: -.005em; }
 .projet p:not(.p-sub):not(.p-tag):not(.p-links) { color: var(--text-soft); font-size: .97rem; }
 .projet p + p:not(.p-sub) { margin-top: .75rem; }
 .chips.small { margin-top: auto; padding-top: 1.05rem; }
+@media (max-width: 34rem) { .projet { padding: 1.25rem 1.15rem; } }
 .chips.small li { font-size: .79rem; padding: .22rem .58rem; }
 .p-links { margin-top: 1rem; font-size: .88rem; }
 .p-links a { color: var(--accent); font-weight: 600; text-underline-offset: 3px; }
+
+/* Projets vedettes : toute la largeur de la grille, texte et visuels côte à côte
+   dès que la place le permet, l'un sous l'autre sur mobile. */
+.projet.vedette { grid-column: 1 / -1; }
+/* Étiquette longue : elle doit pouvoir passer à la ligne, sinon elle élargit la page sur mobile. */
+.projet.vedette .p-tag { white-space: normal; }
+.v-grid { display: grid; gap: 1.6rem; }
+@media (min-width: 56rem) {
+  .v-grid { grid-template-columns: 1.05fr 1fr; align-items: start; gap: 2.2rem; }
+}
+.p-role { margin-top: .9rem; }
+.p-role strong { color: var(--text); }
+
+.preuves { margin-top: 1rem; display: grid; gap: .5rem; }
+.preuves li {
+  font-size: .93rem; color: var(--text-soft); line-height: 1.5;
+  padding-left: 1.05rem; position: relative;
+}
+.preuves li::before {
+  content: ""; position: absolute; left: 0; top: .58em;
+  width: .42rem; height: .42rem; border-radius: 2px; background: var(--warm);
+}
+.p-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; }
+
+/* Captures l'une sous l'autre, en pleine largeur de colonne pour rester lisibles. */
+.captures { display: grid; gap: .6rem; }
+.captures img {
+  display: block; width: 100%; height: auto;
+  border-radius: 8px; border: 1px solid var(--line);
+}
+.captures figcaption { font-size: .8rem; color: var(--text-mute); }
+
+/* Le détail technique reste à un clic : balise native, sans JavaScript. */
+.p-details { margin-top: 1.4rem; border-top: 1px solid var(--line); padding-top: 1rem; }
+.p-details summary {
+  cursor: pointer; font-size: .92rem; font-weight: 600; color: var(--accent);
+  width: fit-content;
+}
+.p-details summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+.p-details[open] summary { margin-bottom: .8rem; }
+.p-details p { max-width: 75ch; }
 
 .more { margin-top: 1.9rem; font-size: .95rem; color: var(--text-soft); max-width: 60ch; }
 .more a { color: var(--accent); font-weight: 600; }
