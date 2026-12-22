@@ -2,8 +2,7 @@
 
 Mon site portfolio personnel — <https://pierre1200.github.io>
 
-Développeur full stack & IA agentic, à Rodez. Recherche une alternance de
-12 mois à partir du 29 mars 2027.
+Développeur full stack & IA agentic, à Rodez.
 
 ## Choix techniques
 
